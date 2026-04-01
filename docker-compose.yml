@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  # Backend API service
+  app:
+    build: .
+    container_name: ludox-app
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      MONGO_URI: ${MONGO_URI:-mongodb+srv://zinecompany41_db_user:rYUKAmyF5hF4NcbB@cluster0.kri2lqk.mongodb.net/?appName=Cluster0}
+      DEFAULT_AVATAR_URL: "/default-avatar.svg"
+      GRACE_PERIOD: 30000
+    volumes:
+      - ./intra_version:/app
+      - /app/node_modules
+    networks:
+      - ludox-network
+
+networks:
+  ludox-network:
+    driver: bridge
